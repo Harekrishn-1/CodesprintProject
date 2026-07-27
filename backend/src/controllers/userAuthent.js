@@ -26,8 +26,14 @@ const register = async (req,res)=>{
         _id: user._id,
         role:user.role,
     }
-    
-     res.cookie('token',token,{maxAge: 60*60*1000});
+    const isProd = process.env.NODE_ENV === 'production';
+
+res.cookie('token', token, {
+  httpOnly: true,
+  secure: isProd,
+  sameSite: isProd ? 'none' : 'lax',
+  maxAge: 7 * 24 * 60 * 60 * 1000,
+});
      res.status(201).json({
         user:reply,
         message:"Loggin Successfully"
@@ -84,9 +90,12 @@ const logout = async(req,res)=>{
         const {token} = req.cookies;
         const payload = jwt.decode(token);
 
-
-        await redisClient.set(`token:${token}`,'Blocked');
-        await redisClient.expireAt(`token:${token}`,payload.exp);
+        try {
+            await redisClient.set(`token:${token}`, 'Blocked');
+            await redisClient.expireAt(`token:${token}`, payload.exp);
+        } catch (err) {
+            console.warn('Could not blocklist token:', err.message);
+        }
     //    Token add kar dung Redis ke blockList
     //    Cookies ko clear kar dena.....
 

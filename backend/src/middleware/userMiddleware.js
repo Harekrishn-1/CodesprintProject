@@ -26,15 +26,16 @@ const userMiddleware = async (req,res,next)=>{
 
         // Redis ke blockList mein persent toh nahi hai
 
-        const IsBlocked = await redisClient.exists(`token:${token}`);
+        try {
+          const isBlocked = await redisClient.exists(`token:${token}`);
+            if (isBlocked) throw new Error("Invalid Token");
+            } catch (err) {
+            if (err.message === 'Invalid Token') throw err;   // asli blocklist hit
+            console.warn('Blocklist check skipped:', err.message);  // Redis down
+        }
 
-        if(IsBlocked)
-            throw new Error("Invalid Token");
-
-        req.result = result;
-
-
-        next();
+req.result = result;
+next();
     }
     catch(err){
         res.status(401).send("Error: "+ err.message)

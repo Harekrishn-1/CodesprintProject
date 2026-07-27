@@ -16,6 +16,10 @@ import Dashboard from "./pages/Dashboard";
 import Profile from "./pages/Profile";
 import AdminUpdate from "./components/AdminUpdate";
 import AdminBulkCreate from "./components/AdminBulkCreate";
+import SheetRevision from './pages/SheetRevision';
+import SheetContestPage from './pages/SheetContestPage';
+import SheetContestHistory from './pages/SheetContestHistory';
+
 
 function App(){
   
@@ -50,7 +54,9 @@ function App(){
       <Route path="/admin/upload/:problemId" element={isAuthenticated && user?.role === 'admin' ? <AdminUpload /> : <Navigate to="/" />} />
         <Route path="/problem/:problemId" element={<ProblemPage />}></Route>
         <Route path="/contest" element={isAuthenticated ? <ContestPage /> : <Navigate to="/signup" />}></Route>
-      
+        <Route path="/sheet-revision" element={isAuthenticated ? <SheetRevision /> : <Navigate to="/login" />} />
+        <Route path="/sheet-revision/contest/:contestId" element={isAuthenticated ? <SheetContestPage /> : <Navigate to="/login" />} />
+        <Route path="/sheet-revision/history" element={isAuthenticated ? <SheetContestHistory /> : <Navigate to="/login" />} />
     </Routes>
   </>
   )

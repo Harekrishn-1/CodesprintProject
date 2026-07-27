@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import axios from 'axios';
 import axiosClient from '../utils/axiosClient';
 import UserAvatar from '../components/UserAvatar';
+import SheetContestList from '../components/SheetContestList';
 
 const badge = { easy: 'badge-success', medium: 'badge-warning', hard: 'badge-error' };
 
@@ -266,8 +267,12 @@ function Profile() {
             )}
           </div>
         </div>
+        <div className="mt-6">
+  <SheetContestList limit={10} title="Striver Sheet Contests" />
+</div>
       </div>
     </div>
+    
   );
 }
 
