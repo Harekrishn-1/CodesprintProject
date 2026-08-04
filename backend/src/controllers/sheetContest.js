@@ -87,6 +87,7 @@ const startSheetContest = async (req, res) => {
         title: item.problem.title,
         topic: item.problem.topic,
         pattern: item.problem.pattern,
+        difficulty: item.problem.difficulty,          // ← NEW
         primaryUrl: item.problem.primaryUrl,
         platform: item.problem.platform,
         priorityScore: item.score === Infinity ? 9999 : Number(item.score.toFixed(2)),

@@ -27,7 +27,7 @@ authRouter.get('/check',userMiddleware,(req,res)=>{
         user:reply,
         message:"Valid User"
     });
-})
+}) // so here check when user refresh the page it check it is valid user or not
 // authRouter.get('/getProfile',getProfile);
 authRouter.put('/updateProfile', userMiddleware, updateProfile);
 authRouter.get('/profileImage/signature', userMiddleware, generateImageUploadSignature);

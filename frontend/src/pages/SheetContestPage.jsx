@@ -297,6 +297,11 @@ function SheetContestPage() {
                     </div>
 
                     <div className="flex gap-2 flex-wrap items-center">
+                      {p.difficulty && (
+                        <span className={`badge badge-sm ${p.difficulty === 'easy' ? 'badge-success' : p.difficulty === 'medium' ? 'badge-warning' : 'badge-error'}`}>
+                          {p.difficulty}
+                        </span>
+                      )}
                       <span className="badge badge-sm badge-ghost">{p.topic}</span>
                       {p.pattern && (
                         <span className="badge badge-sm badge-outline">{p.pattern}</span>

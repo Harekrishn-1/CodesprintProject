@@ -52,6 +52,7 @@ const sheetContestSchema = new Schema({
     title:      { type: String, required: true },
     topic:      { type: String },
     pattern:    { type: String, default: null },
+    difficulty: { type: String, default: null },     // ← NEW
     primaryUrl: { type: String, required: true },
     platform:   { type: String, enum: ['leetcode', 'gfg'] },
 

@@ -19,7 +19,7 @@ const register = async (req,res)=>{
     //
     
      const user =  await User.create(req.body);
-     const token =  jwt.sign({_id:user._id , emailId:emailId, role:'user'},process.env.JWT_KEY,{expiresIn: 60*60});
+     const token =  jwt.sign({_id:user._id , emailId:emailId, role:'user'},process.env.JWT_KEY,{expiresIn: '7d'});
      const reply = {
         firstName: user.firstName,
         emailId: user.emailId,
@@ -56,7 +56,7 @@ const login = async (req,res)=>{
             throw new Error("Invalid Credentials");
 
         const user = await User.findOne({emailId});
-
+        if (!user) throw new Error("Invalid Credentials");
         const match = await bcrypt.compare(password,user.password);
 
         if(!match)
@@ -69,8 +69,20 @@ const login = async (req,res)=>{
             role:user.role,
         }
 
-        const token =  jwt.sign({_id:user._id , emailId:emailId, role:user.role},process.env.JWT_KEY,{expiresIn: 60*60});
-        res.cookie('token',token,{maxAge: 60*60*1000});
+       const token = jwt.sign(
+          { _id: user._id, emailId: emailId, role: user.role },
+          process.env.JWT_KEY,
+          { expiresIn: '7d' }
+        );
+
+        const isProd = process.env.NODE_ENV === 'production';
+
+        res.cookie('token', token, {
+          httpOnly: true,
+          secure: isProd,
+          sameSite: isProd ? 'none' : 'lax',
+          maxAge: 7 * 24 * 60 * 60 * 1000,
+        });
         res.status(201).json({
             user:reply,
             message:"Loggin Successfully"
@@ -99,8 +111,15 @@ const logout = async(req,res)=>{
     //    Token add kar dung Redis ke blockList
     //    Cookies ko clear kar dena.....
 
-    res.cookie("token",null,{expires: new Date(Date.now())});
-    res.send("Logged Out Succesfully");
+    const isProd = process.env.NODE_ENV === 'production';
+
+    res.clearCookie('token', {
+      httpOnly: true,
+      secure: isProd,
+      sameSite: isProd ? 'none' : 'lax',
+    });
+    res.send("Logged Out Successfully");
+
 
     }
     catch(err){
@@ -121,8 +140,19 @@ const adminRegister = async(req,res)=>{
     //
     
      const user =  await User.create(req.body);
-     const token =  jwt.sign({_id:user._id , emailId:emailId, role:user.role},process.env.JWT_KEY,{expiresIn: 60*60});
-     res.cookie('token',token,{maxAge: 60*60*1000});
+     const token = jwt.sign(
+       { _id: user._id, emailId: emailId, role: user.role },
+       process.env.JWT_KEY,
+       { expiresIn: '7d' }
+     );
+
+     const isProd = process.env.NODE_ENV === 'production';
+     res.cookie('token', token, {
+       httpOnly: true,
+       secure: isProd,
+       sameSite: isProd ? 'none' : 'lax',
+       maxAge: 7 * 24 * 60 * 60 * 1000,
+     });
      res.status(201).send("User Registered Successfully");
     }
     catch(err){

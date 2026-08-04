@@ -166,6 +166,11 @@ function SheetContestHistory() {
                               {p.title}
                             </div>
                             <div className="flex gap-2 mt-1 flex-wrap">
+                              {p.difficulty && (
+                                <span className={`badge badge-xs ${p.difficulty === 'easy' ? 'badge-success' : p.difficulty === 'medium' ? 'badge-warning' : 'badge-error'}`}>
+                                  {p.difficulty}
+                                </span>
+                              )}
                               <span className="badge badge-xs badge-ghost">
                                 {p.topic}
                               </span>
